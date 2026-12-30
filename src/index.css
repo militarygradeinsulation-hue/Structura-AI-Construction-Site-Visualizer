@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --background: 0 0% 0%;
+    --foreground: 42 39% 88%;
+    --card: 0 0% 4%;
+    --card-foreground: 42 39% 88%;
+    --popover: 0 0% 4%;
+    --popover-foreground: 42 39% 88%;
+    --primary: 35 79% 57%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 37 27% 10%;
+    --secondary-foreground: 42 39% 88%;
+    --muted: 0 0% 4%;
+    --muted-foreground: 36 11% 49%;
+    --accent: 172 34% 53%;
+    --accent-foreground: 0 0% 0%;
+    --destructive: 7 54% 54%;
+    --destructive-foreground: 42 39% 88%;
+    --border: 37 27% 10%;
+    --input: 37 27% 10%;
+    --ring: 35 79% 57%;
+    --radius: 0.5rem;
+
+    --panel: 0 0% 4%;
+    --line: 37 27% 10%;
+    --dim: 36 11% 49%;
+    --amber: 35 79% 57%;
+    --amber-glow: 36 87% 70%;
+    --teal: 172 34% 53%;
+    --red: 7 54% 54%;
+    --ghost: 38 16% 20%;
+  }
+
+  body {
+    @apply bg-background text-foreground font-mono antialiased;
+  }
+}
+
+@theme {
+  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-display: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-panel: hsl(var(--panel));
+  --color-line: hsl(var(--line));
+  --color-dim: hsl(var(--dim));
+  --color-amber: hsl(var(--amber));
+  --color-amber-glow: hsl(var(--amber-glow));
+  --color-teal: hsl(var(--teal));
+  --color-red: hsl(var(--red));
+  --color-ghost: hsl(var(--ghost));
+
+  --animate-bg-drift: bg-drift 26s ease-in-out alternate;
+}
+
+@layer components {
+  .bench-card {
+    @apply bg-panel border border-line rounded-lg transition-all duration-300 hover:border-amber/50;
+  }
+  .bench-btn {
+    @apply bg-[linear-gradient(135deg,#E8A13D,#F5C070_50%,#B87A28)] text-black font-semibold rounded-md px-4 py-2 transition-all hover:brightness-110 active:translate-y-[1px] disabled:opacity-50;
+  }
+  .gold-text {
+    @apply text-transparent bg-clip-text bg-[linear-gradient(135deg,#E8A13D,#F5C070_50%,#B87A28)];
+  }
+  .gold-hairline {
+    @apply border-0 border-t border-[linear-gradient(90deg,transparent,hsl(var(--amber)/0.5),transparent)];
+  }
+}
+
+@keyframes bg-drift {
+  0%   { background-position: 0% 0%, 100% 100%, 50% 0%; }
+  100% { background-position: 20% 10%, 80% 90%, 50% 0%; }
+}
+

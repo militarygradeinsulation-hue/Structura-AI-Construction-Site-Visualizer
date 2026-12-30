@@ -1,0 +1,12 @@
+{
+  "name": "Structura AI: Construction Site & Architectural Studio",
+  "description": "An AI-powered construction site intelligence and architectural management system featuring high-thinking takeoff, image/video analysis, Veo video animation, search & maps grounding, multi-turn AI chat, and studio image generation.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
